@@ -1,11 +1,11 @@
 {
-    "name": "nutrifit_app",
-    "short_name": "nutrifit_app",
+    "name": "NutriFit",
+    "short_name": "NutriFit",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#2FA866",
+    "theme_color": "#2FA866",
+    "description": "NutriFit: smart recipe scaling and adherence tracking.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
