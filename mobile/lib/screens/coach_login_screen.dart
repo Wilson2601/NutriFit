@@ -13,8 +13,8 @@ class CoachLoginScreen extends StatefulWidget {
 }
 
 class _CoachLoginScreenState extends State<CoachLoginScreen> {
-  final _emailController = TextEditingController(text: 'wilson@nutrifit.my');
-  final _passwordController = TextEditingController(text: 'password123');
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
   bool _busy = false;
   String? _error;
