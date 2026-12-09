@@ -31,6 +31,10 @@ android {
 
     buildTypes {
         release {
+            // R8 shrinking removes type information that flutter_local_notifications needs to read its
+            // scheduled alarms ("Missing type parameter"), so shrinking is turned off.
+            isMinifyEnabled = false
+            isShrinkResources = false
             // Signed with the debug key so the APK can be installed directly.
             signingConfig = signingConfigs.getByName("debug")
         }

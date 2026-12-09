@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../services/alarm_service.dart';
@@ -57,8 +58,15 @@ class _RemindersScreenState extends State<RemindersScreen> {
           await notifications.cancelReminder(r['id']);
         }
       }
-    } catch (_) {
-      // Phone scheduling is best effort (it is not available in the browser).
+      final waiting = await notifications.pendingCount();
+      if (mounted && _reminders.any((r) => r['enabled'] == true)) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Phone alarms scheduled: $waiting')));
+      }
+    } catch (e) {
+      // Phone scheduling is not available in the browser; on a phone, tell the user it failed.
+      if (mounted && !kIsWeb) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Could not schedule the phone alarm: $e')));
+      }
     }
   }
 

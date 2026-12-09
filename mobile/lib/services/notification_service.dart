@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform, TargetPlatform;
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -46,8 +47,15 @@ class NotificationService {
       final locationName = await FlutterTimezone.getLocalTimezone();
       tz.setLocalLocation(tz.getLocation(locationName));
     } catch (_) {
-      // Falls back to UTC if the device timezone can't be resolved — reminders
-      // will still fire, just not necessarily at the exact intended local time.
+      // The timezone name could not be read: pick a timezone that has the same UTC offset as the phone,
+      // so that alarms still fire at the right local time (UTC would shift them by hours).
+      final offset = DateTime.now().timeZoneOffset.inMilliseconds;
+      for (final loc in tz.timeZoneDatabase.locations.values) {
+        if (loc.currentTimeZone.offset == offset) {
+          tz.setLocalLocation(loc);
+          break;
+        }
+      }
     }
 
     await _local.initialize(
@@ -132,6 +140,26 @@ class NotificationService {
     }
   }
 
+
+  /// Schedules one daily notification. Exact scheduling is used so the alarm fires on time while the phone is idle;
+  /// if the phone refuses exact alarms, an inexact alarm is used instead of failing silently.
+  Future<void> _scheduleDaily(int id, String title, String body, tz.TZDateTime when, NotificationDetails details) async {
+    Future<void> go(AndroidScheduleMode mode) => _local.zonedSchedule(
+          id, title, body, when, details,
+          androidScheduleMode: mode,
+          uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime,
+          matchDateTimeComponents: DateTimeComponents.time,
+        );
+    try {
+      await go(AndroidScheduleMode.exactAllowWhileIdle);
+    } on PlatformException {
+      await go(AndroidScheduleMode.inexactAllowWhileIdle);
+    }
+  }
+
+  /// How many phone alarms are waiting to fire (used to show whether scheduling worked).
+  Future<int> pendingCount() async => (await _local.pendingNotificationRequests()).length;
+
   int _idFor(String reminderId) => reminderId.hashCode.abs() % 100000;
 
   /// Schedules (or re-schedules) a daily local notification for a reminder.
@@ -168,16 +196,7 @@ class NotificationService {
       final interval = int.tryParse(everyHoursMatch.group(1) ?? '2') ?? 2;
       var slot = 0;
       for (var hour = 8; hour <= 20; hour += interval) {
-        await _local.zonedSchedule(
-          _idFor('$reminderId-$slot'),
-          title,
-          subtitle,
-          _nextInstanceOfTime(hour, 0),
-          details,
-          androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-          uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime,
-          matchDateTimeComponents: DateTimeComponents.time,
-        );
+        await _scheduleDaily(_idFor('$reminderId-$slot'), title, subtitle, _nextInstanceOfTime(hour, 0), details);
         slot++;
       }
       return;
@@ -185,16 +204,7 @@ class NotificationService {
 
     final parsed = _parseTimeLabel(timeLabel);
     if (parsed == null) return; // unrecognized format — skip rather than crash
-    await _local.zonedSchedule(
-      _idFor(reminderId),
-      title,
-      subtitle,
-      _nextInstanceOfTime(parsed.$1, parsed.$2),
-      details,
-      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-      uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime,
-      matchDateTimeComponents: DateTimeComponents.time,
-    );
+    await _scheduleDaily(_idFor(reminderId), title, subtitle, _nextInstanceOfTime(parsed.$1, parsed.$2), details);
   }
 
   Future<void> cancelReminder(String reminderId) async {
