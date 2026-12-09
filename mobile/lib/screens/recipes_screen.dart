@@ -5,6 +5,7 @@ import '../services/api_service.dart';
 import '../theme.dart';
 import '../widgets/bottom_nav.dart';
 import '../widgets/page_back_button.dart';
+import '../widgets/recipe_image.dart';
 
 const _tags = ['All', 'Protein', 'Low Carb', 'Quick Prep', 'Balanced'];
 const _tagColors = {
@@ -169,11 +170,7 @@ class _RecipesScreenState extends State<RecipesScreen> {
                         onTap: () => Navigator.of(context).pushNamed('/scale/${r['id']}'),
                         child: Row(
                           children: [
-                            Container(
-                              width: 54, height: 54,
-                              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14)),
-                              child: Center(child: Text(r['emoji'] ?? '🍽️', style: const TextStyle(fontSize: 24))),
-                            ),
+                            RecipeImage(imageUrl: r['imageUrl'], emoji: r['emoji'] ?? '🍽️', size: 54, radius: 14),
                             const SizedBox(width: 14),
                             Expanded(
                               child: Column(

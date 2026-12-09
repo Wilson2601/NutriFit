@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import 'package:flutter/foundation.dart' show kIsWeb, defaultTargetPlatform, TargetPlatform;
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -26,6 +27,9 @@ class NotificationService {
 
   static const _channelId = 'nutrifit_reminders';
   static const _channelName = 'NutriFit Reminders';
+  // Alarms use their own loud channel (channel settings cannot be changed after creation, hence the new id).
+  static const _alarmChannelId = 'nutrifit_alarms_v2';
+  static const _alarmChannelName = 'NutriFit Alarms';
 
   /// Call once after a successful sign-in. Sets up local notifications,
   /// requests permission, and registers this device for push notifications.
@@ -58,9 +62,20 @@ class NotificationService {
       await _local
           .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
           ?.createNotificationChannel(channel);
-      await _local
-          .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
-          ?.requestNotificationsPermission();
+      const alarmChannel = AndroidNotificationChannel(
+        _alarmChannelId,
+        _alarmChannelName,
+        importance: Importance.max,
+        playSound: true,
+        enableVibration: true,
+        audioAttributesUsage: AudioAttributesUsage.alarm,
+      );
+      final android = _local.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+      await android?.createNotificationChannel(alarmChannel);
+      await android?.requestNotificationsPermission();
+      try {
+        await android?.requestExactAlarmsPermission();
+      } catch (_) {}
     }
 
     await _setupPush(token);
@@ -130,9 +145,22 @@ class NotificationService {
   }) async {
     await cancelReminder(reminderId);
 
-    const details = NotificationDetails(
-      android: AndroidNotificationDetails(_channelId, _channelName, importance: Importance.high, priority: Priority.high),
-      iOS: DarwinNotificationDetails(),
+    final details = NotificationDetails(
+      android: AndroidNotificationDetails(
+        _alarmChannelId,
+        _alarmChannelName,
+        importance: Importance.max,
+        priority: Priority.max,
+        category: AndroidNotificationCategory.alarm,
+        audioAttributesUsage: AudioAttributesUsage.alarm,
+        fullScreenIntent: true,
+        playSound: true,
+        enableVibration: true,
+        visibility: NotificationVisibility.public,
+        // 4 = FLAG_INSISTENT: the sound repeats until the user dismisses the notification.
+        additionalFlags: Int32List.fromList(<int>[4]),
+      ),
+      iOS: const DarwinNotificationDetails(),
     );
 
     final everyHoursMatch = RegExp(r'Every (\d+) hrs?', caseSensitive: false).firstMatch(timeLabel);
@@ -146,7 +174,7 @@ class NotificationService {
           subtitle,
           _nextInstanceOfTime(hour, 0),
           details,
-          androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+          androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
           uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime,
           matchDateTimeComponents: DateTimeComponents.time,
         );
@@ -163,7 +191,7 @@ class NotificationService {
       subtitle,
       _nextInstanceOfTime(parsed.$1, parsed.$2),
       details,
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
       uiLocalNotificationDateInterpretation: UILocalNotificationDateInterpretation.absoluteTime,
       matchDateTimeComponents: DateTimeComponents.time,
     );

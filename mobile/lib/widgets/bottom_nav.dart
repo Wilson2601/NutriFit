@@ -25,9 +25,13 @@ class BottomNav extends StatelessWidget {
         children: List.generate(_tabs.length, (i) {
           final tab = _tabs[i];
           final active = i == currentIndex;
+          // A tab is only disabled when we are really on that page. Sub-pages such as
+          // Nutrition & Adherence highlight Home but must still be able to go back to it.
+          final here = ModalRoute.of(context)?.settings.name;
+          final onThisPage = active && (here == null || here == '/' || here == tab['route']);
           return Expanded(
             child: InkWell(
-              onTap: active
+              onTap: onThisPage
                   ? null
                   : () => Navigator.of(context).pushReplacementNamed(tab['route']!),
               child: Column(

@@ -6,6 +6,7 @@ import '../services/api_service.dart';
 import '../theme.dart';
 import '../widgets/bottom_nav.dart';
 import '../widgets/page_back_button.dart';
+import '../widgets/recipe_image.dart';
 
 const List<String> kMealTypes = ['Breakfast', 'Lunch', 'Dinner', 'Supper', 'Other'];
 const Map<String, String> kFutureLabels = {'yes': 'Yes', 'no': 'No', 'not_sure': 'Not sure'};
@@ -171,7 +172,7 @@ class _RecipePickerState extends State<_RecipePicker> {
                             arguments: {'mealType': _mealType, 'futureMeal': _futureMeal},
                           ),
                           child: Row(children: [
-                            Text(r['emoji'] ?? '🍽️', style: const TextStyle(fontSize: 24)),
+                            RecipeImage(imageUrl: r['imageUrl'], emoji: r['emoji'] ?? '🍽️', size: 44, radius: 12, background: Colors.white),
                             const SizedBox(width: 14),
                             Expanded(
                               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
