@@ -25,6 +25,7 @@ dependencies:
 
   # Backend API access (FastAPI)
   http: ^1.2.2
+  url_launcher: ^6.3.1
 
   # State management
   provider: ^6.1.2

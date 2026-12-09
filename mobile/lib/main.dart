@@ -15,6 +15,7 @@ import 'screens/role_select_screen.dart';
 import 'screens/login_screen.dart';
 import 'screens/register_screen.dart';
 import 'screens/coach_login_screen.dart';
+import 'screens/coach_register_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/recipes_screen.dart';
 import 'screens/scaling_screen.dart';
@@ -142,6 +143,7 @@ class NutriFitApp extends StatelessWidget {
             '/login': (_) => const LoginScreen(),
             '/register': (_) => const RegisterScreen(),
             '/coach-login': (_) => const CoachLoginScreen(),
+            '/coach-register': (_) => const CoachRegisterScreen(),
           };
           if (publicBuilders.containsKey(name)) {
             return MaterialPageRoute(builder: publicBuilders[name]!, settings: settings);

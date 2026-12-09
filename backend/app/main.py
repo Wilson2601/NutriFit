@@ -52,6 +52,15 @@ app.include_router(evaluation.router)
 app.include_router(notifications_router.router)
 
 
+@app.get("/app/version")
+def app_version():
+    """Latest Android build info. Edit app_version.json and push to announce a new release."""
+    import json
+    path = os.path.join(os.path.dirname(__file__), "app_version.json")
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
 @app.get("/health")
 def health():
     return {"ok": True, "service": "nutrifit-api", "firebase": "live" if is_using_real_firebase() else "fake (dev mode)"}

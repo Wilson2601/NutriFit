@@ -107,6 +107,7 @@ def convert(item: dict) -> Optional[dict]:
         "baseProtein": round(protein), "baseCarbs": round(carbs), "baseFat": round(fat), "baseCalories": round(calories),
         "ingredients": ingredients, "steps": steps,
         "readyInMinutes": minutes, "servings": servings,
+        "imageUrl": item.get("image") or None,
         "source": "Spoonacular", "sourceUrl": item.get("sourceUrl") or item.get("spoonacularSourceUrl"),
         "externalId": f"sp_{item.get('id')}",
     }

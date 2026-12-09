@@ -120,6 +120,15 @@ class _CoachLoginScreenState extends State<CoachLoginScreen> {
                       const SizedBox(height: 20),
                       Center(
                         child: TextButton(
+                          onPressed: () => Navigator.of(context).pushReplacementNamed('/coach-register'),
+                          child: const Text.rich(TextSpan(children: [
+                            TextSpan(text: 'New coach? ', style: TextStyle(color: AppColors.muted)),
+                            TextSpan(text: 'Create account', style: TextStyle(color: AppColors.blue600, fontWeight: FontWeight.w800)),
+                          ])),
+                        ),
+                      ),
+                      Center(
+                        child: TextButton(
                           onPressed: () => Navigator.of(context).pushReplacementNamed('/login'),
                           child: const Text.rich(TextSpan(children: [
                             TextSpan(text: 'Are you a user? ', style: TextStyle(color: AppColors.muted)),

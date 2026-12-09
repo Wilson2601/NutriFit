@@ -48,6 +48,10 @@ def search_online_recipes(q: str = Query(..., min_length=2, max_length=60), user
         snap = ref.get()
         if snap.exists:
             saved = snap.to_dict()
+            if recipe.get("imageUrl") and not saved.get("imageUrl"):
+                # Recipes saved before photos were supported get their photo the next time they are found.
+                saved["imageUrl"] = recipe["imageUrl"]
+                ref.set(saved)
         else:
             ref.set(recipe)
             saved = recipe
@@ -99,7 +103,7 @@ def suggested_recipes(mealType: str = "Lunch", futureMeal: str = "not_sure", use
         errs = [abs(c["differencePct"]) for c in res["comparison"].values() if c["differencePct"] is not None]
         mean_err = sum(errs) / len(errs) if errs else 0.0
         ranked.append({
-            "id": d.id, "name": r["name"], "emoji": r.get("emoji", "🍽️"),
+            "id": d.id, "name": r["name"], "emoji": r.get("emoji", "🍽️"), "imageUrl": r.get("imageUrl"),
             "matchPct": max(0, round(100 - mean_err)), "macros": res["nutrition"], "_err": mean_err,
         })
     ranked.sort(key=lambda x: (x["_err"], x["name"]))
@@ -127,7 +131,7 @@ def optimize_recipe(recipe_id: str, payload: MealContextRequest, user: dict = De
         result["warnings"].insert(0, "There is nothing left to allocate for this meal, so the recipe is shown at its smallest size.")
 
     return {
-        "recipe": {"id": recipe_id, "name": recipe["name"], "emoji": recipe.get("emoji", "🍽️")},
+        "recipe": {"id": recipe_id, "name": recipe["name"], "emoji": recipe.get("emoji", "🍽️"), "imageUrl": recipe.get("imageUrl")},
         "allocation": alloc,
         "daily": {"target": summary["target"], "consumed": summary["consumed"], "remaining": summary["remaining"]},
         "result": result,

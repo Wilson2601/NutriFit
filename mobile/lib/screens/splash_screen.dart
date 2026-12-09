@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../services/auth_service.dart';
 import '../services/notification_service.dart';
+import '../services/update_service.dart';
 import '../theme.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -29,6 +30,7 @@ class _SplashScreenState extends State<SplashScreen> {
     } else {
       Navigator.of(context).pushReplacementNamed('/role');
     }
+    checkForUpdate(); // not awaited: never delays the app
   }
 
   @override
