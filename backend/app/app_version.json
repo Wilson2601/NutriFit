@@ -1,6 +1,6 @@
 {
-  "latestVersionCode": 1,
-  "latestVersionName": "1.0.0",
+  "latestVersionCode": 2,
+  "latestVersionName": "1.0.1",
   "apkUrl": "https://github.com/Wilson2601/NutriFit/releases/latest/download/nutrifit.apk",
-  "notes": "First release."
+  "notes": "New: send photos in chat, coaches can share recipes, new bottom bar with Today and Message, and fixed action buttons."
 }

@@ -8,7 +8,7 @@ import 'api_service.dart';
 
 /// Must match the number after "+" in pubspec.yaml (version: 1.0.0+N).
 /// Increase both together every time a new APK is released.
-const int kAppVersionCode = 1;
+const int kAppVersionCode = 2;
 
 /// Asks the backend for the latest APK version and shows an update dialog if this build is older.
 /// Does nothing on the web (the website is always the latest version) and never throws.
