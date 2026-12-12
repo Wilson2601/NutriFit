@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 import '../services/in_app_notifier.dart';
 import '../theme.dart';
 
-/// Bottom bar for coach pages: Dashboard, Clients, Messages and Profile.
+/// Bottom bar for coach pages: Dashboard, Clients, Recipes, Messages and Profile.
 class CoachNav extends StatelessWidget {
   final int currentIndex;
   const CoachNav({super.key, required this.currentIndex});
@@ -11,6 +11,7 @@ class CoachNav extends StatelessWidget {
   static const _tabs = [
     {'icon': '🏠', 'label': 'Dashboard', 'route': '/coach'},
     {'icon': '👥', 'label': 'Clients', 'route': '/coach/clients'},
+    {'icon': '📖', 'label': 'Recipes', 'route': '/coach/recipes'},
     {'icon': '💬', 'label': 'Messages', 'route': '/coach/messages'},
     {'icon': '👤', 'label': 'Profile', 'route': '/coach/profile'},
   ];
@@ -34,7 +35,7 @@ class CoachNav extends StatelessWidget {
               },
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 Badge(
-                  isLabelVisible: i == 2 && chatUnread > 0,
+                  isLabelVisible: i == 3 && chatUnread > 0,
                   label: Text('$chatUnread'),
                   child: Text(tab['icon']!, style: const TextStyle(fontSize: 20)),
                 ),

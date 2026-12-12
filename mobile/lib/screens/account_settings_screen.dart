@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../services/api_service.dart';
 import '../services/auth_service.dart';
 import '../theme.dart';
+import '../widgets/sticky_action_bar.dart';
 
 const _goals = {
   'muscle_gain': '💪 Build muscle',
@@ -92,6 +93,9 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
       backgroundColor: AppColors.paper,
       appBar: AppBar(backgroundColor: Colors.white, foregroundColor: AppColors.ink, elevation: 0,
           title: const Text('Account Settings', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18))),
+      bottomNavigationBar: StickyActionBar(safeBottom: true, children: [
+        ElevatedButton(onPressed: _saving ? null : _save, child: Text(_saving ? 'Saving…' : 'Save changes')),
+      ]),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
@@ -110,8 +114,6 @@ class _AccountSettingsScreenState extends State<AccountSettingsScreen> {
           const SizedBox(height: 14),
           Text('Email: $email (cannot be changed here)', style: const TextStyle(color: AppColors.muted, fontSize: 12)),
           if (_error != null) Padding(padding: const EdgeInsets.only(top: 12), child: Text(_error!, style: const TextStyle(color: AppColors.red600))),
-          const SizedBox(height: 22),
-          ElevatedButton(onPressed: _saving ? null : _save, child: Text(_saving ? 'Saving…' : 'Save changes')),
         ],
       ),
     );

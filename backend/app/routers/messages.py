@@ -147,7 +147,7 @@ def send_message(client_id: str, payload: MessageRequest, user: dict = Depends(g
             raise HTTPException(status_code=404, detail="Recipe not found")
         r = snap.to_dict()
         recipe = {"id": snap.id, "name": r.get("name", ""), "emoji": r.get("emoji", "🍽"),
-                  "imageUrl": r.get("imageUrl"), "calories": r.get("calories"), "tag": r.get("tag")}
+                  "imageUrl": r.get("imageUrl"), "calories": r.get("baseCalories", r.get("calories")), "tag": r.get("tag")}
 
     if not text and not image_b64 and not recipe:
         raise HTTPException(status_code=422, detail="Message cannot be empty")

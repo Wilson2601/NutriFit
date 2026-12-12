@@ -183,7 +183,7 @@ class _ChatScreenState extends State<ChatScreen> {
                   ListTile(
                     leading: Text((r['emoji'] ?? '🍽') as String, style: const TextStyle(fontSize: 26)),
                     title: Text(r['name'] as String),
-                    subtitle: Text('${r['calories'] ?? ''} kcal · ${r['tag'] ?? ''}'),
+                    subtitle: Text('${r['baseCalories'] ?? ''} kcal · ${r['tag'] ?? ''}'),
                     onTap: () => Navigator.of(ctx).pop(r as Map),
                   ),
               ]),

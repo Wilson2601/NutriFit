@@ -59,6 +59,7 @@ def test_coach_shares_recipe_card():
     assert r.status_code == 201
     card = r.json()["message"]["recipe"]
     assert card["id"] == snap.id and card["name"] == snap.to_dict()["name"]
+    assert card["calories"] == snap.to_dict().get("baseCalories")
     thread = client.get(f"/messages/{user_id}", headers=user_h).json()["messages"]
     assert thread[-1]["recipe"]["id"] == snap.id
 

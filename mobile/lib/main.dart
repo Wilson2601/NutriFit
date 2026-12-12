@@ -17,6 +17,7 @@ import 'screens/register_screen.dart';
 import 'screens/coach_login_screen.dart';
 import 'screens/coach_register_screen.dart';
 import 'screens/today_screen.dart';
+import 'screens/coach_recipes_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/recipes_screen.dart';
 import 'screens/scaling_screen.dart';
@@ -120,6 +121,9 @@ class NutriFitApp extends StatelessWidget {
               '/settings/privacy': const PrivacySecurityScreen(),
             };
             return MaterialPageRoute(builder: (_) => AuthGate(child: shared[name]!), settings: settings);
+          }
+          if (name == '/coach/recipes') {
+            return MaterialPageRoute(builder: (_) => const AuthGate(requiredRole: 'coach', child: CoachRecipesScreen()));
           }
           if (name == '/coach/messages') {
             return MaterialPageRoute(builder: (_) => const AuthGate(requiredRole: 'coach', child: CoachInboxScreen()));

@@ -53,7 +53,7 @@ class _CoachProfileScreenState extends State<CoachProfileScreen> {
     final user = auth.user;
     return Scaffold(
       backgroundColor: AppColors.paper,
-      bottomNavigationBar: const CoachNav(currentIndex: 3),
+      bottomNavigationBar: const CoachNav(currentIndex: 4),
       body: SafeArea(
         child: ListView(
           padding: EdgeInsets.zero,

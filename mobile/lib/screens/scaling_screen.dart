@@ -5,6 +5,7 @@ import '../services/auth_service.dart';
 import '../services/api_service.dart';
 import '../theme.dart';
 import '../widgets/bottom_nav.dart';
+import '../widgets/sticky_action_bar.dart';
 import '../widgets/page_back_button.dart';
 import '../widgets/recipe_image.dart';
 
@@ -308,7 +309,13 @@ class _OptimizedDetailState extends State<_OptimizedDetail> {
           ),
         ),
       ),
-      bottomNavigationBar: const BottomNav(currentIndex: 2),
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (_data != null) _stickyActions(),
+          const BottomNav(currentIndex: 2),
+        ],
+      ),
     );
   }
 
@@ -455,26 +462,37 @@ class _OptimizedDetailState extends State<_OptimizedDetail> {
             ),
           ),
         const SizedBox(height: 12),
-        if (_status == 'planned')
-          Row(children: [
-            Expanded(child: OutlinedButton(onPressed: () => Navigator.of(context).pushNamed('/grocery'), child: const Text('🛒 Grocery List'))),
-            const SizedBox(width: 12),
-            Expanded(
-              child: ElevatedButton(
-                onPressed: () {
-                  final id = _plannedId;
-                  final nav = Navigator.of(context);
-                  nav.pushNamedAndRemoveUntil('/home', (route) => false);
-                  if (id != null) navigatorKey.currentState?.pushNamed('/planned/$id');
-                },
-                child: const Text('🍳 View Meal'),
-              ),
-            ),
-          ])
-        else
-          ElevatedButton(onPressed: busy ? null : _savePlan, child: Text(busy ? 'Saving…' : '📅 Plan to eat')),
+        const SizedBox(height: 8),
       ],
     );
+  }
+
+
+  /// The main action of the result page stays above the navigation bar.
+  Widget _stickyActions() {
+    final busy = _status == 'saving';
+    if (_status == 'planned') {
+      return StickyActionBar(children: [
+        Row(children: [
+          Expanded(child: OutlinedButton(onPressed: () => Navigator.of(context).pushNamed('/grocery'), child: const Text('🛒 Grocery List'))),
+          const SizedBox(width: 12),
+          Expanded(
+            child: ElevatedButton(
+              onPressed: () {
+                final id = _plannedId;
+                final nav = Navigator.of(context);
+                nav.pushNamedAndRemoveUntil('/home', (route) => false);
+                if (id != null) navigatorKey.currentState?.pushNamed('/planned/$id');
+              },
+              child: const Text('🍳 View Meal'),
+            ),
+          ),
+        ]),
+      ]);
+    }
+    return StickyActionBar(children: [
+      ElevatedButton(onPressed: busy ? null : _savePlan, child: Text(busy ? 'Saving…' : '📅 Plan to eat')),
+    ]);
   }
 
   List<Widget> _cookingSteps(Map<String, dynamic> data) {

@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../services/auth_service.dart';
 import '../services/api_service.dart';
 import '../theme.dart';
+import '../widgets/sticky_action_bar.dart';
 
 /// Route: /planned/<id>. Shows the planned recipe (ingredient weights + cooking steps).
 /// After cooking, "Log meal" counts it as eaten, then the camera photo is taken on the Daily Mission page.
@@ -110,6 +111,19 @@ class _PlannedMealScreenState extends State<PlannedMealScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.paper,
+      bottomNavigationBar: _data == null ? null : StickyActionBar(safeBottom: true, children: [
+        if (_logged) ...[
+          ElevatedButton(onPressed: () => Navigator.of(context).pushReplacementNamed('/mission'), child: const Text('📸 Take meal photo')),
+          if (_logId != null) ...[
+            const SizedBox(height: 8),
+            OutlinedButton(onPressed: _busy ? null : _undoLog, child: const Text('↩️ Logged by mistake? Undo')),
+          ],
+        ] else ...[
+          ElevatedButton(onPressed: _busy ? null : _logMeal, child: Text(_busy ? 'Saving…' : '✅ I cooked it · Log meal')),
+          const SizedBox(height: 8),
+          OutlinedButton(onPressed: _busy ? null : _removePlan, child: const Text('Remove from plan')),
+        ],
+      ]),
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
@@ -208,23 +222,12 @@ class _PlannedMealScreenState extends State<PlannedMealScreen> {
             ),
         ],
         const SizedBox(height: 14),
-        if (_logged) ...[
+        if (_logged)
           Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(color: AppColors.green100, borderRadius: BorderRadius.circular(16)),
             child: const Text('✅ Meal logged. Now take a photo of your cooked meal with the camera to complete today\'s mission.', style: TextStyle(fontWeight: FontWeight.w600, height: 1.35)),
           ),
-          const SizedBox(height: 12),
-          ElevatedButton(onPressed: () => Navigator.of(context).pushReplacementNamed('/mission'), child: const Text('📸 Take meal photo')),
-          if (_logId != null) ...[
-            const SizedBox(height: 8),
-            OutlinedButton(onPressed: _busy ? null : _undoLog, child: const Text('↩️ Logged by mistake? Undo')),
-          ],
-        ] else ...[
-          ElevatedButton(onPressed: _busy ? null : _logMeal, child: Text(_busy ? 'Saving…' : '✅ I cooked it · Log meal')),
-          const SizedBox(height: 8),
-          OutlinedButton(onPressed: _busy ? null : _removePlan, child: const Text('Remove from plan')),
-        ],
       ],
     );
   }

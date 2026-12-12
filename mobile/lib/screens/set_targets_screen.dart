@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../services/auth_service.dart';
 import '../services/api_service.dart';
 import '../theme.dart';
+import '../widgets/sticky_action_bar.dart';
 
 class SetTargetsScreen extends StatefulWidget {
   final String clientId;
@@ -74,7 +75,19 @@ class _SetTargetsScreenState extends State<SetTargetsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.paper,
-      bottomNavigationBar: const CoachNav(currentIndex: 1),
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          StickyActionBar(children: [
+            ElevatedButton(
+              style: ElevatedButton.styleFrom(backgroundColor: AppColors.blue600),
+              onPressed: _saving ? null : _save,
+              child: Text(_saving ? 'Saving…' : '💾 Save & Notify Client'),
+            ),
+          ]),
+          const CoachNav(currentIndex: 1),
+        ],
+      ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(20),
@@ -128,12 +141,6 @@ class _SetTargetsScreenState extends State<SetTargetsScreen> {
             const SizedBox(height: 14),
             _macroField('⚡', 'Total Calories', 'Drives the recipe scaling engine', AppColors.purple100, AppColors.purple600, _calories, 'kcal'),
             const SizedBox(height: 22),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(backgroundColor: AppColors.blue600),
-              onPressed: _saving ? null : _save,
-              child: Text(_saving ? 'Saving…' : '💾 Save & Notify Client'),
-            ),
-            const SizedBox(height: 12),
             OutlinedButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Cancel')),
           ],
         ),

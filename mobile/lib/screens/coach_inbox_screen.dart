@@ -40,7 +40,7 @@ class _CoachInboxScreenState extends State<CoachInboxScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.paper,
-      bottomNavigationBar: const CoachNav(currentIndex: 2),
+      bottomNavigationBar: const CoachNav(currentIndex: 3),
       appBar: AppBar(
         backgroundColor: Colors.white,
         foregroundColor: AppColors.ink,
