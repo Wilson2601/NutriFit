@@ -196,7 +196,7 @@ class _RecipesScreenState extends State<RecipesScreen> {
           ],
         ),
       ),
-      bottomNavigationBar: const BottomNav(currentIndex: 1),
+      bottomNavigationBar: const BottomNav(currentIndex: 2),
     );
   }
 

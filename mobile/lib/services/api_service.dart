@@ -181,8 +181,16 @@ class ApiService {
   // --- Chat ---
   Future<Map<String, dynamic>> chatThread(String token, String clientId) async =>
       await _request('GET', '/messages/$clientId', token: token) as Map<String, dynamic>;
-  Future<Map<String, dynamic>> sendChatMessage(String token, String clientId, String text) async =>
-      await _request('POST', '/messages/$clientId', token: token, body: {'text': text}) as Map<String, dynamic>;
+  Future<Map<String, dynamic>> sendChatMessage(String token, String clientId, String text, {String? imageBase64, String? recipeId}) async =>
+      await _request('POST', '/messages/$clientId', token: token, body: {
+        'text': text,
+        if (imageBase64 != null) 'imageBase64': imageBase64,
+        if (recipeId != null) 'recipeId': recipeId,
+      }) as Map<String, dynamic>;
+  Future<String> chatMessageImage(String token, String clientId, String messageId) async {
+    final res = await _request('GET', '/messages/$clientId/$messageId/image', token: token) as Map<String, dynamic>;
+    return res['imageBase64'] as String;
+  }
   Future<void> markChatRead(String token, String clientId) async =>
       await _request('POST', '/messages/$clientId/read', token: token);
   Future<Map<String, dynamic>> chatThreads(String token) async =>

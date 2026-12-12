@@ -16,6 +16,7 @@ import 'screens/login_screen.dart';
 import 'screens/register_screen.dart';
 import 'screens/coach_login_screen.dart';
 import 'screens/coach_register_screen.dart';
+import 'screens/today_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/recipes_screen.dart';
 import 'screens/scaling_screen.dart';
@@ -151,6 +152,7 @@ class NutriFitApp extends StatelessWidget {
 
           final userBuilders = <String, WidgetBuilder>{
             '/home': (_) => const HomeScreen(),
+            '/today': (_) => const TodayScreen(),
             '/recipes': (_) => const RecipesScreen(),
             '/grocery': (_) => const GroceryScreen(),
             '/reminders': (_) => const RemindersScreen(),

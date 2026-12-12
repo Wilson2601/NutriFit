@@ -196,7 +196,7 @@ class _GroceryScreenState extends State<GroceryScreen> {
                 ),
               ),
       ),
-      bottomNavigationBar: const BottomNav(currentIndex: 3),
+      bottomNavigationBar: const BottomNav(currentIndex: 0),
     );
   }
 }

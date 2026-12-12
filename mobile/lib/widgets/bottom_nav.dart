@@ -7,9 +7,9 @@ class BottomNav extends StatelessWidget {
 
   static const _tabs = [
     {'icon': '🏠', 'label': 'Home', 'route': '/home'},
+    {'icon': '🍽️', 'label': 'Today', 'route': '/today'},
     {'icon': '📖', 'label': 'Recipes', 'route': '/recipes'},
-    {'icon': '⚖️', 'label': 'Scale', 'route': '/scale'},
-    {'icon': '🛒', 'label': 'Grocery', 'route': '/grocery'},
+    {'icon': '💬', 'label': 'Message', 'route': '/chat'},
     {'icon': '👤', 'label': 'Profile', 'route': '/profile'},
   ];
 

@@ -83,7 +83,9 @@ class CoachNoteRequest(BaseModel):
 
 
 class MessageRequest(BaseModel):
-    text: str
+    text: str = ""
+    imageBase64: Optional[str] = None   # a photo from the camera or gallery (resized by the server)
+    recipeId: Optional[str] = None      # a coach can share a recipe card with the client
 
 
 class MealPhotoRequest(BaseModel):
