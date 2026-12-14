@@ -36,6 +36,7 @@ import 'services/alarm_service.dart';
 import 'screens/planned_meal_screen.dart';
 import 'screens/account_settings_screen.dart';
 import 'screens/coach_info_screen.dart';
+import 'screens/my_targets_screen.dart';
 import 'screens/notification_prefs_screen.dart';
 import 'screens/privacy_security_screen.dart';
 import 'screens/help_support_screen.dart';
@@ -166,6 +167,7 @@ class NutriFitApp extends StatelessWidget {
             '/nutrition': (_) => const NutritionScreen(),
             '/settings/account': (_) => const AccountSettingsScreen(),
             '/settings/coach': (_) => const CoachInfoScreen(),
+            '/settings/targets': (_) => const MyTargetsScreen(),
             '/settings/notifications': (_) => const NotificationPrefsScreen(),
             '/settings/privacy': (_) => const PrivacySecurityScreen(),
             '/settings/help': (_) => const HelpSupportScreen(),

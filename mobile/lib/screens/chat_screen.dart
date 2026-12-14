@@ -32,6 +32,7 @@ class _ChatScreenState extends State<ChatScreen> {
   String? _error;
   bool _loading = true;
   bool _sending = false;
+  bool _noCoach = false;
   Timer? _poll;
 
   late final String _clientId;
@@ -71,6 +72,14 @@ class _ChatScreenState extends State<ChatScreen> {
     final api = context.read<ApiService>();
     if (auth.token == null) return;
     try {
+      if (initial && auth.role != 'coach') {
+        final res = await api.myCoach(auth.token!);
+        if (res['coach'] == null) {
+          _poll?.cancel();
+          if (mounted) setState(() { _noCoach = true; _loading = false; });
+          return;
+        }
+      }
       final data = await api.chatThread(auth.token!, _clientId);
       final list = (data['messages'] as List).cast<Map<String, dynamic>>();
       if (!mounted) return;
@@ -221,7 +230,7 @@ class _ChatScreenState extends State<ChatScreen> {
               const Text('Recommended recipe', style: TextStyle(fontSize: 10, color: AppColors.muted, fontWeight: FontWeight.w700)),
               Text(recipe['name'] as String, style: const TextStyle(color: AppColors.ink, fontWeight: FontWeight.w800)),
               Text('${recipe['calories'] ?? ''} kcal', style: const TextStyle(color: AppColors.green700, fontSize: 12, fontWeight: FontWeight.w700)),
-              if (!isCoach) const Text('Tap to open and optimize', style: TextStyle(color: AppColors.muted, fontSize: 11)),
+              if (!isCoach) const Text('Tap to open and optimise', style: TextStyle(color: AppColors.muted, fontSize: 11)),
             ]),
           ),
         ]),
@@ -285,6 +294,17 @@ class _ChatScreenState extends State<ChatScreen> {
           Expanded(
             child: _loading
                 ? const Center(child: CircularProgressIndicator())
+                : _noCoach
+                    ? const Center(
+                        child: Padding(
+                          padding: EdgeInsets.all(32),
+                          child: Text(
+                            'You do not have a coach yet, so there is nobody to message. You can still set your own daily targets in Profile > My Targets. Ask a coach to add you using your registered email address.',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(color: AppColors.muted),
+                          ),
+                        ),
+                      )
                 : _error != null
                     ? Center(child: Padding(padding: const EdgeInsets.all(24), child: Text(_error!, style: const TextStyle(color: AppColors.red600))))
                     : _messages.isEmpty
@@ -353,7 +373,7 @@ class _ChatScreenState extends State<ChatScreen> {
                             },
                           ),
           ),
-          SafeArea(
+          if (!_noCoach) SafeArea(
             top: false,
             child: Container(
               color: Colors.white,

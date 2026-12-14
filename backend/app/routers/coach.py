@@ -7,6 +7,7 @@ from app.schemas import PrescriptionRequest, AddClientRequest
 from app.notifications import send_push_notification
 from app.routers.missions import evaluate_mission
 from app import nutrition
+from app.target_rules import validate_target
 from app.timeutil import today_str, days_ago_str
 
 router = APIRouter(prefix="/coach", tags=["coach"], dependencies=[Depends(require_role("coach"))])
@@ -118,12 +119,7 @@ def client_detail(client_id: str, coach: dict = Depends(require_role("coach"))):
 @router.put("/clients/{client_id}/targets")
 def set_targets(client_id: str, payload: PrescriptionRequest, coach: dict = Depends(require_role("coach"))):
     _require_own_client(coach["uid"], client_id)
-    for label, value, lo, hi, unit in (
-        ("Calories", payload.calories, 500, 8000, "kcal"), ("Protein", payload.proteinG, 10, 500, "g"),
-        ("Carbs", payload.carbsG, 10, 1000, "g"), ("Fat", payload.fatG, 5, 400, "g"),
-    ):
-        if not lo <= value <= hi:
-            raise HTTPException(status_code=422, detail=f"{label} must be between {lo} and {hi} {unit}. Please check the number.")
+    validate_target(payload)
     db.collection("prescriptions").add({
         "clientId": client_id, "coachId": coach["uid"],
         "proteinG": payload.proteinG, "carbsG": payload.carbsG,

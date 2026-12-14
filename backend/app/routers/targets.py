@@ -1,7 +1,12 @@
-from fastapi import APIRouter, Depends
+from datetime import datetime, timezone
+
+from fastapi import APIRouter, Depends, HTTPException
 
 from app import nutrition
 from app.auth import get_current_user
+from app.firebase import db
+from app.schemas import PrescriptionRequest
+from app.target_rules import suggest_target, validate_target
 
 router = APIRouter(tags=["targets"])
 
@@ -13,7 +18,29 @@ def _current_target(uid: str) -> dict:
 
 @router.get("/targets/me")
 def my_target(user: dict = Depends(get_current_user)):
-    return {"target": nutrition.get_target(user["uid"])}
+    # "editable" is true only when the client has no coach; a coach's targets cannot be changed by the client.
+    has_coach = bool(user.get("coachId"))
+    return {"target": nutrition.get_target(user["uid"]), "editable": not has_coach, "setBy": "coach" if has_coach else "self"}
+
+
+@router.get("/targets/suggested")
+def suggested_target(user: dict = Depends(get_current_user)):
+    return {"target": suggest_target(user.get("weightKg"), user.get("goal")), "weightKg": user.get("weightKg"), "goal": user.get("goal")}
+
+
+@router.put("/targets/me")
+def set_my_target(payload: PrescriptionRequest, user: dict = Depends(get_current_user)):
+    if user.get("role") != "user":
+        raise HTTPException(status_code=403, detail="Only clients can set their own targets.")
+    if user.get("coachId"):
+        raise HTTPException(status_code=403, detail="Your coach sets your targets, so you cannot change them here.")
+    validate_target(payload)
+    db.collection("prescriptions").add({
+        "clientId": user["uid"], "coachId": None,
+        "proteinG": payload.proteinG, "carbsG": payload.carbsG, "fatG": payload.fatG, "calories": payload.calories,
+        "createdAt": datetime.now(timezone.utc).isoformat(),
+    })
+    return {"ok": True, "target": nutrition.get_target(user["uid"])}
 
 
 @router.get("/progress/today")

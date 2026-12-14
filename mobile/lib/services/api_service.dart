@@ -151,6 +151,10 @@ class ApiService {
   // --- Targets / progress ---
   Future<Map<String, dynamic>> myTarget(String token) async =>
       await _request('GET', '/targets/me', token: token) as Map<String, dynamic>;
+  Future<Map<String, dynamic>> suggestedTarget(String token) async =>
+      await _request('GET', '/targets/suggested', token: token) as Map<String, dynamic>;
+  Future<Map<String, dynamic>> setMyTarget(String token, Map<String, dynamic> targets) async =>
+      await _request('PUT', '/targets/me', token: token, body: targets) as Map<String, dynamic>;
   Future<Map<String, dynamic>> progressToday(String token) async =>
       await _request('GET', '/progress/today', token: token) as Map<String, dynamic>;
 

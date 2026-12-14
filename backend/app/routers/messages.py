@@ -127,6 +127,8 @@ def get_message_image(client_id: str, message_id: str, user: dict = Depends(get_
 @router.post("/{client_id}", status_code=201)
 def send_message(client_id: str, payload: MessageRequest, user: dict = Depends(get_current_user)):
     client = _authorize(user, client_id)
+    if user["role"] == "user" and not client.get("coachId"):
+        raise HTTPException(status_code=403, detail="You do not have a coach yet, so there is nobody to message.")
     text = (payload.text or "").strip()
     if len(text) > MAX_LEN:
         raise HTTPException(status_code=422, detail=f"Message is too long (max {MAX_LEN} characters)")

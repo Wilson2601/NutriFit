@@ -13,6 +13,7 @@ const _goalLabels = {
 
 const _menu = [
   {'icon': '⚙️', 'label': 'Account Settings', 'bg': AppColors.green100, 'route': '/settings/account'},
+  {'icon': '🎯', 'label': 'My Targets', 'bg': AppColors.purple100, 'route': '/settings/targets'},
   {'icon': '🧑‍🏫', 'label': 'Coach Info', 'bg': AppColors.blue100, 'route': '/settings/coach'},
   {'icon': '🔔', 'label': 'Notification Prefs', 'bg': AppColors.orange100, 'route': '/settings/notifications'},
   {'icon': '🔒', 'label': 'Privacy & Security', 'bg': AppColors.purple100, 'route': '/settings/privacy'},

@@ -262,7 +262,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _quickActions(BuildContext context) {
     final actions = [
-      {'icon': '🔬', 'label': 'Optimize Recipe', 'bg': AppColors.green100, 'route': '/scale'},
+      {'icon': '🔬', 'label': 'Optimise Recipe', 'bg': AppColors.green100, 'route': '/scale'},
       {'icon': '📊', 'label': 'Nutrition & Adherence', 'bg': AppColors.blue100, 'route': '/nutrition'},
       {'icon': '🔎', 'label': 'Find Foods', 'bg': AppColors.orange100, 'route': '/foods'},
       {'icon': '🛒', 'label': 'Grocery List', 'bg': AppColors.blue100, 'route': '/grocery'},
@@ -299,7 +299,7 @@ class _HomeScreenState extends State<HomeScreen> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Remove this log?'),
-        content: Text('"${m['recipeName'] ?? 'This meal'}" will no longer count as eaten today. If you cooked it by mistake, you can plan it again from Optimize Recipe.'),
+        content: Text('"${m['recipeName'] ?? 'This meal'}" will no longer count as eaten today. If you cooked it by mistake, you can plan it again from Optimise Recipe.'),
         actions: [
           TextButton(onPressed: () => Navigator.of(ctx).pop(false), child: const Text('Keep')),
           TextButton(onPressed: () => Navigator.of(ctx).pop(true), child: const Text('Remove')),
@@ -322,7 +322,7 @@ class _HomeScreenState extends State<HomeScreen> {
       return [
         const AppCard(
           background: AppColors.green50,
-          child: Center(child: Text('Nothing planned yet. Open Optimize Recipe, pick a recipe and tap "Plan to eat".', style: TextStyle(color: AppColors.muted), textAlign: TextAlign.center)),
+          child: Center(child: Text('Nothing planned yet. Open Optimise Recipe, pick a recipe and tap "Plan to eat".', style: TextStyle(color: AppColors.muted), textAlign: TextAlign.center)),
         ),
       ];
     }

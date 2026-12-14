@@ -211,7 +211,7 @@ Foods that are in neither database (for example a hawker dish) can be added with
 ### Online recipes you can cook at home
 In **Recipes**, type what you want (for example "chicken rice"). If the built-in recipes do not have it, tap **Search online**. Matching recipes are fetched from Spoonacular (free plan, key from https://spoonacular.com/food-api, put it in `backend/.env` as `SPOONACULAR_API_KEY`), saved to Firestore, and from then on behave like built-in recipes: ingredients scale to your calorie target and the **How to Cook** steps are shown. Run `python -m app.add_steps` once to add cooking steps to the 15 built-in recipes that are already in your database.
 
-## FYP 2 upgrade: ingredient-level optimization
+## FYP 2 upgrade: ingredient-level optimisation
 
 **What changed**
 - The old "one factor from calories" scaling (and the fixed 1,914 kcal reference) is gone. `backend/app/optimizer.py` adjusts every ingredient weight separately (SciPy SLSQP) to minimise

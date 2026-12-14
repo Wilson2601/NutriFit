@@ -146,12 +146,12 @@ class _TodayScreenState extends State<TodayScreen> {
               else if (data == null)
                 const Padding(padding: EdgeInsets.all(40), child: Center(child: CircularProgressIndicator()))
               else ...[
-                _section('Planned', planned, planned: true, empty: 'No planned meals. Open Optimize Recipe on Home and tap "Plan to eat".'),
+                _section('Planned', planned, planned: true, empty: 'No planned meals. Open Optimise Recipe on Home and tap "Plan to eat".'),
                 _section('Logged', meals, planned: false, empty: 'Nothing logged yet today.'),
                 const SizedBox(height: 8),
                 OutlinedButton(
                   onPressed: () => Navigator.of(context).pushNamed('/scale').then((_) => _load()),
-                  child: const Text('🔬 Optimize a recipe for the next meal'),
+                  child: const Text('🔬 Optimise a recipe for the next meal'),
                 ),
               ],
             ],

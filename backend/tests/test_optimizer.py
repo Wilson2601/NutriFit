@@ -1,4 +1,4 @@
-"""Optimizer tests: independent reference values, constraints, infeasible targets, boundaries."""
+"""Optimiser tests: independent reference values, constraints, infeasible targets, boundaries."""
 import pytest
 
 from app.ingredient_data import build_items, recipe_totals, valid_per100, enrich_recipe

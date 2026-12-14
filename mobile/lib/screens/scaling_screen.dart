@@ -144,7 +144,7 @@ class _RecipePickerState extends State<_RecipePicker> {
                   children: [
                     const PageBackButton(),
                     const SizedBox(height: 12),
-                    const Text('⚖️ Optimize a Recipe', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800)),
+                    const Text('⚖️ Optimise a Recipe', style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800)),
                     const SizedBox(height: 8),
                     const Text(
                       'Each ingredient is adjusted separately so the meal fits what you still need today.',
@@ -297,7 +297,7 @@ class _OptimizedDetailState extends State<_OptimizedDetail> {
                       _data == null ? 'Loading…' : '${_data!['recipe']['emoji']} ${_data!['recipe']['name']}',
                       style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
                     ),
-                    const Text('Optimized Recipe', style: TextStyle(color: AppColors.muted, fontSize: 12)),
+                    const Text('Optimised Recipe', style: TextStyle(color: AppColors.muted, fontSize: 12)),
                   ]),
                 ),
               ]),
@@ -394,7 +394,7 @@ class _OptimizedDetailState extends State<_OptimizedDetail> {
           Row(children: [
             _toggleChip('Original', _original, () => setState(() => _original = true)),
             const SizedBox(width: 6),
-            _toggleChip('Optimized ✨', !_original, () => setState(() => _original = false)),
+            _toggleChip('Optimised ✨', !_original, () => setState(() => _original = false)),
           ]),
         ]),
         const SizedBox(height: 12),
@@ -508,7 +508,7 @@ class _OptimizedDetailState extends State<_OptimizedDetail> {
         if (minutes != null) Text('⏱ $minutes min', style: const TextStyle(color: AppColors.muted, fontSize: 12.5)),
       ]),
       const SizedBox(height: 4),
-      const Text('Use the optimized amounts above.', style: TextStyle(color: AppColors.muted, fontSize: 12)),
+      const Text('Use the optimised amounts above.', style: TextStyle(color: AppColors.muted, fontSize: 12)),
       const SizedBox(height: 12),
       ...List.generate(steps.length, (i) => Padding(
             padding: const EdgeInsets.only(bottom: 10),

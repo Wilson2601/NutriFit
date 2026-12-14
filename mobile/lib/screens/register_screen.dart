@@ -261,7 +261,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         ),
         const SizedBox(height: 16),
         const Text(
-          "Your coach will set your protein, carb, and fat targets once you're linked — until then, NutriFit starts you on a sensible default plan.",
+          "NutriFit starts you on a default plan. You can set your own daily targets in Profile > My Targets, or your coach will set them once you are linked.",
           style: TextStyle(color: AppColors.muted, fontSize: 13),
         ),
         const SizedBox(height: 22),
