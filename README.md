@@ -149,8 +149,8 @@ run `flutter pub get`, since native push doesn't need a web certificate.
    needing an emulator. Fix anything it flags (or send me the output).
 3. `flutter run` on an emulator or device.
 4. Try registering a new user account, and separately try logging in as the
-   coach (`wilson@nutrifit.my` / `password123`, once you've run the seed script
-   against your real project).
+   coach (`wilson@nutrifit.my`, with the password printed by the seed script,
+   once you've run it against your real project).
 5. You should land on a simple placeholder screen confirming who's signed in,
    with a working Sign Out button. That confirms the entire chain — Flutter →
    Firebase Auth → FastAPI → Firestore — is wired correctly before we build the

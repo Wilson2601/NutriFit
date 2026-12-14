@@ -3,11 +3,15 @@ Seeds demo data: 5 recipes, one coach, five clients (linked to the coach), and
 7 days of meal-log history per client so the dashboards have real numbers to show.
 Safe to re-run — it wipes prior demo data first (only Firestore docs it created).
 
+The demo accounts share one password. Set it yourself with the SEED_PASSWORD environment variable;
+if you do not, a random password is generated and printed once at the end. Never commit a real password.
+
 Usage:
     PYTHONPATH=. ./venv/bin/python -m app.seed
 """
 import sys
 import os
+import secrets
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from datetime import datetime, timezone, date, timedelta
@@ -241,13 +245,16 @@ def seed_meal_logs(uid, recipe_ids, target, day_factors):
             })
 
 
+SEED_PASSWORD = os.environ.get("SEED_PASSWORD") or secrets.token_urlsafe(10)
+
+
 def main():
     wipe()
     print("Seeding recipes...")
     recipe_ids = seed_recipes()
 
     print("Seeding coach...")
-    coach_id = create_user("coach", "Wilson Lu", "wilson@nutrifit.my", "password123", "+60 11-1263 7542", "coaching", 0, 0, 0)
+    coach_id = create_user("coach", "Wilson Lu", "wilson@nutrifit.my", SEED_PASSWORD, "+60 11-1263 7542", "coaching", 0, 0, 0)
 
     clients = [
         {"name": "Wilson Lu Yew Siong", "email": "wilson@example.com", "phone": "+60 11-1263 7542", "goal": "muscle_gain",
@@ -264,7 +271,7 @@ def main():
 
     for c in clients:
         print(f"Seeding client {c['name']}...")
-        uid = create_user("user", c["name"], c["email"], "password123", c["phone"], c["goal"], c["weight"], c["goalWeight"], c["streak"])
+        uid = create_user("user", c["name"], c["email"], SEED_PASSWORD, c["phone"], c["goal"], c["weight"], c["goalWeight"], c["streak"])
         db.collection("users").document(uid).update({"coachId": coach_id})
         db.collection("prescriptions").add({
             "clientId": uid, "coachId": coach_id, **c["target"],
@@ -274,8 +281,9 @@ def main():
         seed_meal_logs(uid, recipe_ids, c["target"], c["factors"])
 
     print("Seed complete.")
-    print("  Coach login  -> wilson@nutrifit.my / password123")
-    print("  User logins  -> wilson@example.com, ahmad@example.com, raj@example.com, sara@example.com, meiling@example.com (all password123)")
+    print("  Coach login  -> wilson@nutrifit.my")
+    print("  User logins  -> wilson@example.com, ahmad@example.com, raj@example.com, sara@example.com, meiling@example.com")
+    print(f"  Password for all demo accounts (shown once): {SEED_PASSWORD}")
 
 
 if __name__ == "__main__":
